@@ -4,7 +4,7 @@ const CONFIGS = {
   licence: [
     { title: "L1 — Première année", sems: [{ label: "Semestre 1" }, { label: "Semestre 2" }] },
     { title: "L2 — Deuxième année", sems: [{ label: "Semestre 3" }, { label: "Semestre 4" }] },
-    { title: "L3 — Troisième année", sems: [{ label: "Semestre 5", note: "× 0.7" }, { label: "Semestre 6", note: "× 0.3" }] },
+    { title: "L3 — Troisième année", sems: [{ label: "Semestre 5", note: "× 0.5" }, { label: "Semestre 6", note: "× 0.5" }] },
   ],
   master: [
     { title: "M1 — Première année", sems: [{ label: "Semestre 1" }, { label: "Semestre 2" }] },
@@ -109,9 +109,9 @@ export default function App() {
 
       let avg;
       if (degree === "licence" && yi === 2) {
-        // L3: weighted 0.7 / 0.3
-        avg = gs[0] * 0.7 + gs[1] * 0.3;
-        breakdown.push(`moy_L3 = ${gs[0].toFixed(2)}×0.7 + ${gs[1].toFixed(2)}×0.3 = ${avg.toFixed(4)}`);
+        // L3: weighted 0.5 / 0.5
+        avg = gs[0] * 0.5 + gs[1] * 0.5;
+        breakdown.push(`moy_L3 = ${gs[0].toFixed(2)}×0.5 + ${gs[1].toFixed(2)}×0.5 = ${avg.toFixed(4)}`);
       } else {
         // All other years: simple average of 2 semesters
         avg = (gs[0] + gs[1]) / 2;
